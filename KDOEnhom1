@@ -1,451 +1,1033 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#254c37">
-<title>Nước Sâm Cô Ba | Since 1989</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173d2b">
+  <title>Nước Sâm Cô Ba | Since 1989</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  --green:#254c37;
-  --green2:#426b4d;
-  --cream:#f8f4e9;
-  --yellow:#e8c979;
-  --red:#a84e3e;
-  --dark:#26382c;
-  --muted:#777c6c;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);line-height:1.65}
-h1,h2,h3{font-family:'Playfair Display',serif}
-.container{width:min(1100px,90%);margin:auto}
-section{padding:85px 0}
-.tag{color:var(--red);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
-.section-title{font-size:clamp(32px,5vw,48px);color:var(--green);margin:10px 0 15px;line-height:1.2}
-.section-desc{color:var(--muted);max-width:550px;font-size:14px}
+  <style>
+    :root {
+      --green: #173d2b;
+      --green-light: #315a40;
+      --cream: #f7f2e7;
+      --paper: #fffdf7;
+      --red: #a84937;
+      --yellow: #e7bd65;
+      --text: #26372b;
+      --muted: #77796e;
+    }
 
-/* HEADER */
-header{background:var(--cream);padding:13px 0;border-bottom:1px solid #e9e2d2;position:sticky;top:0;z-index:20}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:19px;font-weight:800;color:var(--green)}
-.logo span{color:var(--red)}
-.brand-logo{width:46px;height:46px;object-fit:contain;border-radius:50%}
-.nav-links{display:flex;gap:22px}
-.nav-links a{text-decoration:none;color:var(--green);font-size:11px;font-weight:700}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-/* HERO */
-.hero{
- min-height:590px;
- display:flex;
- align-items:center;
- background:linear-gradient(90deg,rgba(25,58,39,.93),rgba(25,58,39,.35)),
- url('images/hero.jpg') center/cover no-repeat;
- color:var(--cream);
-}
-.hero-content{max-width:650px;padding:90px 0}
-.hero .tag{color:var(--yellow)}
-.hero h1{font-size:clamp(48px,8vw,85px);line-height:1.08;margin:20px 0}
-.hero h1 em{color:var(--yellow);font-style:normal}
-.hero p{font-size:15px;color:#e2e7dc;max-width:460px}
-.hero-address{margin-top:25px;color:var(--yellow);font-size:12px;letter-spacing:2px;font-weight:700}
-.hero-btn{display:inline-block;margin-top:28px;padding:13px 25px;background:var(--yellow);color:var(--green);text-decoration:none;font-weight:800;font-size:12px}
+    html {
+      scroll-behavior: smooth;
+    }
 
-/* PASSPORT */
-.passport-section{background:#eee8d8}
-.passport{background:var(--green);color:white;border-radius:15px;padding:38px;max-width:760px;margin:35px auto 0;box-shadow:0 15px 35px #254c3720}
-.passport-top{display:flex;justify-content:space-between;gap:15px;align-items:center}
-.passport h2{font-size:34px;color:var(--yellow)}
-.passport-small{font-size:10px;letter-spacing:2px;color:#d7dfd1}
-.passport-badge{border:1px solid var(--yellow);color:var(--yellow);padding:7px 12px;font-size:10px;font-weight:800}
-.passport-intro{font-size:13px;color:#e2e7dc;margin:20px 0}
-.stamp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.stamp{aspect-ratio:1;border:1px dashed #ffffff80;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c9d4c7;font-size:10px}
-.stamp-number{font-family:'Playfair Display',serif;font-size:25px}
-.stamp.reward{border:2px solid var(--yellow);color:var(--yellow)}
-.passport-rule{border-top:1px solid #ffffff33;margin-top:25px;padding-top:20px;font-size:11px;color:#dce4d9}
-.passport-rule strong{color:var(--yellow)}
-.passport-footer{display:flex;justify-content:space-between;gap:15px;margin-top:22px;font-size:10px;color:var(--yellow);letter-spacing:1px}
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+    }
 
-/* PRODUCTS */
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;margin-top:35px}
-.product-card{background:white;border-radius:12px;overflow:hidden;border:1px solid #eee8d8}
-.product-visual{height:300px;overflow:hidden}
-.product-visual img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.product-card:hover .product-visual img{transform:scale(1.04)}
-.product-info{padding:25px}
-.product-info h3{font-size:25px;color:var(--green)}
-.product-subtitle{color:var(--red);font-size:10px;font-weight:800;letter-spacing:2px;margin:5px 0 12px}
-.product-info p{font-size:13px;color:var(--muted)}
-.ingredient{margin-top:15px;padding-top:15px;border-top:1px solid #eee8d8;font-size:11px;color:var(--green)}
+    img {
+      display: block;
+      max-width: 100%;
+    }
 
-/* GALLERY */
-.photo-gallery{background:#eee8d8}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:35px}
-.gallery-item{overflow:hidden;border-radius:8px;height:250px;background:#ddd}
-.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.gallery-item:hover img{transform:scale(1.07)}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-/* STORY */
-.story{background:var(--green);color:white}
-.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.story-art{height:390px;border-radius:8px;overflow:hidden}
-.story-art img{width:100%;height:100%;object-fit:cover}
-.story .section-title{color:var(--yellow)}
-.story p{font-size:14px;color:#e1e6dd;margin:20px 0}
-.story-quote{color:var(--yellow);font-family:'Playfair Display',serif;font-size:18px;font-style:italic}
+    button, input, select, textarea {
+      font: inherit;
+    }
 
-/* PRICES */
-.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:35px}
-.price-item{background:white;border-radius:8px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #eee8d8}
-.price-item h3{color:var(--green);font-size:20px}
-.price-item p{color:var(--muted);font-size:11px;margin-top:4px}
-.price{color:var(--red);font-size:19px;font-weight:800;white-space:nowrap}
-.price-item.highlight{background:var(--green);color:white}
-.price-item.highlight h3,.price-item.highlight p{color:white}
-.price-item.highlight .price{color:var(--yellow)}
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
 
-/* TRACEABILITY */
-.trace{background:#eee8d8}
-.trace-box{margin-top:30px;padding:30px;background:white;border-radius:10px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
-.trace-box h3{font-size:23px;color:var(--green)}
-.trace-box p{font-size:12px;color:var(--muted);margin-top:5px}
-.trace-btn{border:1px solid var(--green);background:transparent;color:var(--green);padding:12px 18px;cursor:pointer;font-family:inherit;font-weight:700;font-size:11px}
-.trace-detail{display:none;grid-column:1/-1;font-size:12px;color:var(--muted);line-height:2}
-.trace-detail.show{display:block}
+    .eyebrow {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
 
-/* SURVEY */
-.survey{background:#fffdf7}
-.survey-box{max-width:650px;margin:35px auto 0;padding:35px;background:white;border:1px solid #eee8d8;border-radius:10px}
-.question{margin-bottom:25px}
-.question>label{display:block;font-size:13px;font-weight:800;color:var(--green);margin-bottom:12px}
-.options{display:flex;flex-wrap:wrap;gap:10px}
-.options label{border:1px solid #e5e0d4;border-radius:30px;padding:9px 15px;font-size:11px;cursor:pointer}
-textarea{width:100%;padding:12px;border:1px solid #e5e0d4;font-family:inherit;resize:vertical;min-height:80px}
-.submit-btn{background:var(--green);color:white;padding:14px 25px;border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:800;width:100%}
-#surveyMessage{color:var(--green);font-size:12px;text-align:center;margin-top:15px}
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      line-height: 1.2;
+    }
 
-/* STORAGE */
-.storage{text-align:center;padding:35px 0;background:#e9dfc9}
-.storage p{font-size:12px;color:var(--green)}
+    h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      color: var(--green);
+    }
 
-/* FOOTER */
-footer{background:var(--green);color:white;padding:65px 0 30px;text-align:center}
-.footer-logo{width:90px;height:90px;object-fit:contain;margin-bottom:12px}
-.footer-brand{font-family:'Playfair Display',serif;font-size:clamp(36px,7vw,65px);font-weight:800;letter-spacing:3px;color:var(--yellow);line-height:1.2}
-footer p{font-size:12px;color:#dce4d9;margin:10px 0}
-.tiktok-btn{display:inline-block;background:var(--yellow);color:var(--green);padding:15px 30px;margin:20px 0;text-decoration:none;font-weight:800;font-size:12px;border-radius:3px}
-.copyright{margin-top:30px;padding-top:20px;border-top:1px solid #ffffff33;font-size:10px;color:#b9c6b9}
+    .section {
+      padding: 82px 0;
+    }
 
-@media(max-width:700px){
- .nav-links{display:none}
- section{padding:60px 0}
- .hero{min-height:500px;background-position:60% center}
- .hero h1{font-size:54px}
- .passport{padding:23px 15px}
- .passport h2{font-size:27px}
- .stamp-grid{gap:5px}
- .stamp{font-size:8px}
- .stamp-number{font-size:19px}
- .products,.story-grid,.price-grid{grid-template-columns:1fr}
- .product-visual{height:260px}
- .story-grid{gap:30px}
- .story-art{height:290px}
- .gallery{grid-template-columns:repeat(2,1fr)}
- .gallery-item{height:170px}
- .trace-box{grid-template-columns:1fr}
- .trace-btn{width:100%}
- .passport-footer{font-size:8px}
-}
-</style>
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 42px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #e8e1d3;
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--red);
+    }
+
+    .nav-button {
+      background: var(--green);
+      color: white;
+      padding: 11px 18px;
+      border-radius: 30px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(15, 39, 27, .88), rgba(15, 39, 27, .25)),
+        url("images/hero.jpg") center/cover no-repeat;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      padding: 90px 0;
+    }
+
+    .hero .eyebrow {
+      color: var(--yellow);
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 7vw, 78px);
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 490px;
+      color: #f0eadc;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--green);
+      padding: 14px 24px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      background: #f0cc7d;
+    }
+
+    .hero-note {
+      margin-top: 35px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #e9ddc7;
+    }
+
+    /* INTRO */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .intro-image {
+      height: 430px;
+      border-radius: 180px 180px 12px 12px;
+      overflow: hidden;
+    }
+
+    .intro-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .intro-copy p {
+      margin-top: 18px;
+      color: var(--muted);
+    }
+
+    .intro-copy .signature {
+      margin-top: 25px;
+      color: var(--red);
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+    }
+
+    /* PRODUCTS */
+    .products {
+      background: var(--paper);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--cream);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 25px;
+    }
+
+    .product-info h3 {
+      font-size: 25px;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .product-info p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .product-tag {
+      display: inline-block;
+      color: var(--red);
+      background: #f1e2d7;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 17px;
+    }
+
+    /* SINGLE GALLERY IMAGE */
+    .gallery {
+      background: var(--green);
+      color: white;
+    }
+
+    .gallery h2 {
+      color: white;
+    }
+
+    .gallery .eyebrow {
+      color: var(--yellow);
+    }
+
+    .gallery .section-heading p {
+      color: #d5dfd3;
+    }
+
+    .gallery-image {
+      max-width: 900px;
+      height: 460px;
+      margin: auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.2);
+    }
+
+    .gallery-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* STORY */
+    .story {
+      background: var(--cream);
+    }
+
+    .story-box {
+      background: var(--paper);
+      padding: 48px;
+      border-radius: 18px;
+      border-left: 5px solid var(--red);
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .story-box p {
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* PRICE */
+    .price-section {
+      background: #eee6d7;
+    }
+
+    .price-list {
+      max-width: 760px;
+      margin: auto;
+      background: var(--paper);
+      padding: 30px;
+      border-radius: 16px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid #e9e1d4;
+    }
+
+    .price-row:last-child {
+      border-bottom: none;
+    }
+
+    .price-row strong {
+      color: var(--green);
+    }
+
+    .price-row span:last-child {
+      color: var(--red);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .price-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    /* PASSPORT */
+    .passport {
+      background: var(--green);
+      color: white;
+    }
+
+    .passport h2 {
+      color: white;
+    }
+
+    .passport .section-heading p {
+      color: #d7dfd4;
+    }
+
+    .passport-card {
+      max-width: 720px;
+      margin: auto;
+      background: #fff8e9;
+      color: var(--green);
+      border-radius: 18px;
+      padding: 35px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.15);
+    }
+
+    .passport-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+      border-bottom: 1px dashed #c7b995;
+      padding-bottom: 20px;
+    }
+
+    .passport-top h3 {
+      font-size: 26px;
+    }
+
+    .passport-top span {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin: 30px 0;
+    }
+
+    .stamp {
+      aspect-ratio: 1;
+      border: 2px dashed #b8aa8b;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 11px;
+      color: #8c826d;
+      padding: 5px;
+    }
+
+    .stamp.free {
+      background: var(--red);
+      color: white;
+      border: none;
+      font-weight: 700;
+    }
+
+    .passport-note {
+      text-align: center;
+      font-size: 13px;
+      color: #746d5c;
+    }
+
+    .passport-instruction {
+      max-width: 720px;
+      margin: 22px auto 0;
+      color: #e0e8dc;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* TRACEABILITY */
+    .trace-box {
+      max-width: 760px;
+      margin: auto;
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 30px;
+    }
+
+    .trace-box details {
+      border-top: 1px solid #e8e1d3;
+      padding: 18px 0;
+    }
+
+    .trace-box details:first-of-type {
+      margin-top: 18px;
+    }
+
+    .trace-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .trace-box details p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    /* SURVEY */
+    .survey {
+      background: #eee6d7;
+    }
+
+    .survey-form {
+      max-width: 680px;
+      margin: auto;
+      background: var(--paper);
+      padding: 35px;
+      border-radius: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--green);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ded8ca;
+      border-radius: 8px;
+      background: white;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-light);
+    }
+
+    .survey-form button {
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    #survey-message {
+      display: none;
+      margin-top: 18px;
+      text-align: center;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #102d20;
+      color: #e7e6d9;
+      padding: 45px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      color: white;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: #c4cebf;
+      margin-top: 7px;
+    }
+
+    .footer-link {
+      display: inline-block;
+      border: 1px solid #a8b9a8;
+      padding: 11px 17px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.15);
+      margin-top: 30px;
+      padding-top: 20px;
+      font-size: 10px;
+      color: #aebcad;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 760px) {
+      .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+
+      nav {
+        width: 100%;
+        overflow-x: auto;
+        gap: 18px;
+        padding-bottom: 5px;
+      }
+
+      nav a {
+        white-space: nowrap;
+      }
+
+      .hero {
+        min-height: 530px;
+      }
+
+      .intro-grid,
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-image {
+        height: 330px;
+      }
+
+      .product-card img {
+        height: 270px;
+      }
+
+      .gallery-image {
+        height: 280px;
+      }
+
+      .story-box {
+        padding: 28px;
+      }
+
+      .stamp-grid {
+        gap: 6px;
+      }
+
+      .stamp {
+        font-size: 9px;
+      }
+
+      .passport-card {
+        padding: 22px 15px;
+      }
+
+      .survey-form {
+        padding: 24px 18px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-<header>
- <div class="container nav">
-  <div class="logo">
-   <img src="images/logo.png" class="brand-logo" alt="Logo">
-   <div>NƯỚC SÂM <span>CÔ BA.</span></div>
-  </div>
-  <nav class="nav-links">
-   <a href="#passport">PASSPORT</a>
-   <a href="#products">OUR DRINKS</a>
-   <a href="#story">OUR STORY</a>
-   <a href="#prices">PRICES</a>
-  </nav>
- </div>
-</header>
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="#home">
+        <img src="images/logo.png" alt="Logo Nước Sâm Cô Ba">
+        <span>
+          NƯỚC SÂM CÔ BA
+          <small>SINCE 1989</small>
+        </span>
+      </a>
 
-<!-- HERO -->
-<section class="hero">
- <div class="container">
-  <div class="hero-content">
-   <div class="tag">A taste of tradition · Since 1989</div>
-   <h1>A little sip.<br><em>A lot of love.</em></h1>
-   <p>Một chút thanh mát từ công thức gia truyền, được Cô Ba gìn giữ qua từng ngày, từng chai nước sâm.</p>
-   <div class="hero-address">116 ĐINH TIÊN HOÀNG · EST. 1989</div>
-   <a href="#products" class="hero-btn">DISCOVER OUR DRINKS ↗</a>
-  </div>
- </div>
-</section>
-
-<!-- PASSPORT -->
-<section class="passport-section" id="passport">
- <div class="container" style="text-align:center">
-  <div class="tag">A little reward for your loyalty</div>
-  <h2 class="section-title">Sâm Passport</h2>
-  <p class="section-desc" style="margin:auto">Mua 5 chai nhỏ, nhận ngay chai thứ 6 miễn phí!</p>
-
-  <div class="passport" style="text-align:left">
-   <div class="passport-top">
-    <div>
-     <div class="passport-small">NUOC SAM CO BA · LOYALTY CARD</div>
-     <h2>Sâm Passport</h2>
+      <nav>
+        <a href="#about">Our Story</a>
+        <a href="#products">Products</a>
+        <a href="#passport">Sâm Passport</a>
+        <a href="#survey">Feedback</a>
+        <a class="nav-button" href="#products">Explore</a>
+      </nav>
     </div>
-    <div class="passport-badge">5 + 1 FREE</div>
-   </div>
-   <p class="passport-intro">YOUR JOURNEY TO A FREE BOTTLE STARTS HERE.</p>
+  </header>
 
-   <div class="stamp-grid">
-    <div class="stamp"><span class="stamp-number">01</span>STAMP</div>
-    <div class="stamp"><span class="stamp-number">02</span>STAMP</div>
-    <div class="stamp"><span class="stamp-number">03</span>STAMP</div>
-    <div class="stamp"><span class="stamp-number">04</span>STAMP</div>
-    <div class="stamp"><span class="stamp-number">05</span>STAMP</div>
-    <div class="stamp reward"><span class="stamp-number">★</span>FREE!</div>
-   </div>
+  <main>
 
-   <div class="passport-rule">
-    <strong>HOW TO REDEEM</strong><br>
-    Xuất trình màn hình Sâm Passport tại quầy 116 Đinh Tiên Hoàng để nhân viên đóng dấu khi mua mỗi chai nhỏ. Đủ 5 dấu, nhận 1 chai nhỏ miễn phí.
-    <br><br>
-    <strong>GIÁ TRỊ ƯU ĐÃI:</strong> 5 chai × 16.000đ = 80.000đ cho 6 chai, tương đương khoảng 13.300đ/chai.
-   </div>
-   <div class="passport-footer">
-    <span>116 ĐINH TIÊN HOÀNG</span>
-    <span>VALID UNTIL: 31/12/2027*</span>
-   </div>
-  </div>
-  <p style="font-size:10px;color:#777;margin-top:15px">*Ngày hết hạn cần được cửa hàng xác nhận trước khi triển khai.</p>
- </div>
-</section>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">A taste of tradition · Since 1989</div>
+          <h1>Mát lành từ<br>vị sâm thân quen.</h1>
+          <p>
+            Một chút thanh mát từ thảo mộc, một chút thân quen
+            từ góc phố cũ. Nước Sâm Cô Ba gìn giữ hương vị
+            truyền thống qua từng chai nước sâm.
+          </p>
+          <a class="button" href="#products">KHÁM PHÁ SẢN PHẨM</a>
+          <div class="hero-note">116 ĐINH TIÊN HOÀNG · EST. 1989</div>
+        </div>
+      </div>
+    </section>
 
-<!-- PRODUCTS -->
-<section id="products">
- <div class="container">
-  <div class="tag">What's inside?</div>
-  <h2 class="section-title">Two flavors, one tradition.</h2>
-  <p class="section-desc">Hai lựa chọn thanh mát, mang đến trải nghiệm hương vị riêng.</p>
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container intro-grid">
+        <div class="intro-image">
+          <img src="images/store.jpg" alt="Góc bán Nước Sâm Cô Ba">
+        </div>
 
-  <div class="products">
-   <div class="product-card">
-    <div class="product-visual">
-     <img src="images/bong-cuc.jpg" alt="Nước sâm bông cúc">
+        <div class="intro-copy">
+          <div class="eyebrow">The story behind every bottle</div>
+          <h2>Một góc phố,<br>một vị thân quen.</h2>
+          <p>
+            Từ năm 1989, Cô Ba đã gắn bó với góc phố
+            116 Đinh Tiên Hoàng cùng những chai nước sâm
+            được nấu theo công thức gia đình.
+          </p>
+          <p>
+            Qua năm tháng, hương vị ấy vẫn được gìn giữ,
+            mang đến thức uống thanh mát và cảm giác gần gũi
+            cho những người ghé thăm.
+          </p>
+          <div class="signature">Nước Sâm Cô Ba</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section products" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Our selection</div>
+          <h2>Chọn vị bạn yêu.</h2>
+          <p>
+            Hai hương vị quen thuộc, sẵn sàng đồng hành
+            cùng những khoảnh khắc cần chút thanh mát.
+          </p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <img src="images/bong-cuc.jpg" alt="Nước sâm bông cúc">
+            <div class="product-info">
+              <h3>Nước Sâm Bông Cúc</h3>
+              <p>
+                Hương bông cúc dịu nhẹ, mang đến cảm giác
+                thanh mát và dễ uống.
+              </p>
+              <span class="product-tag">FLORAL · REFRESHING</span>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="images/rong-bien.jpg" alt="Nước sâm rong biển">
+            <div class="product-info">
+              <h3>Nước Sâm Rong Biển</h3>
+              <p>
+                Một lựa chọn thanh mát với hương vị rong biển
+                đặc trưng, phù hợp để thưởng thức mỗi ngày.
+              </p>
+              <span class="product-tag">HERBAL · REFRESHING</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONE GALLERY IMAGE -->
+    <section class="section gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A closer look</div>
+          <h2>From our corner to you.</h2>
+          <p>
+            Một góc nhỏ lưu giữ hương vị quen thuộc
+            của Nước Sâm Cô Ba.
+          </p>
+        </div>
+
+        <div class="gallery-image">
+          <img src="images/gallery.jpg" alt="Hình ảnh Nước Sâm Cô Ba">
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section story">
+      <div class="container">
+        <div class="story-box">
+          <div class="eyebrow">More than a drink</div>
+          <h2>Giữ vị xưa, trao điều thân thuộc.</h2>
+          <p>
+            Có những hương vị không cần cầu kỳ để được nhớ đến.
+            Đó là vị nước sâm quen thuộc, là góc phố đã gắn bó
+            qua nhiều năm và là sự chăm chút trong từng chai nước.
+          </p>
+          <p>
+            Nước Sâm Cô Ba mong muốn tiếp tục mang những điều
+            giản dị ấy đến gần hơn với mọi người.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICE -->
+    <section class="section price-section" id="price">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A little treat for your day</div>
+          <h2>Menu & Price</h2>
+          <p>Chọn chai nước sâm phù hợp với bạn.</p>
+        </div>
+
+        <div class="price-list">
+          <div class="price-row">
+            <strong>Chai nhỏ</strong>
+            <span>16.000đ</span>
+          </div>
+
+          <div class="price-row">
+            <strong>Chai lớn</strong>
+            <span>25.000đ</span>
+          </div>
+
+          <div class="price-row">
+            <strong>Buddy Deal · 2 chai nhỏ</strong>
+            <span>28.000–30.000đ</span>
+          </div>
+
+          <div class="price-row">
+            <strong>Discovery Set · 2 vị</strong>
+            <span>ASK US</span>
+          </div>
+
+          <p class="price-note">
+            Giá bán và chương trình ưu đãi vui lòng xác nhận
+            trực tiếp tại cửa hàng.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAM PASSPORT -->
+    <section class="section passport" id="passport">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Your little rewards</div>
+          <h2>Sâm Passport</h2>
+          <p>
+            Mỗi lần ghé thăm là một dấu mốc.
+            Tích đủ dấu, nhận ngay một chai nước sâm miễn phí.
+          </p>
+        </div>
+
+        <div class="passport-card">
+          <div class="passport-top">
+            <h3>SÂM PASSPORT</h3>
+            <span>CO BA · 1989</span>
+          </div>
+
+          <div class="stamp-grid">
+            <div class="stamp">STAMP<br>01</div>
+            <div class="stamp">STAMP<br>02</div>
+            <div class="stamp">STAMP<br>03</div>
+            <div class="stamp">STAMP<br>04</div>
+            <div class="stamp">STAMP<br>05</div>
+            <div class="stamp free">FREE<br>1 BOTTLE</div>
+          </div>
+
+          <p class="passport-note">
+            BUY 5 SMALL BOTTLES · GET 1 FREE
+          </p>
+        </div>
+
+        <p class="passport-instruction">
+          Sau mỗi lần mua một chai nhỏ, bạn được nhận một dấu.
+          Khi đủ 5 dấu, hãy xuất trình Sâm Passport tại
+          116 Đinh Tiên Hoàng để nhận chai miễn phí.
+        </p>
+      </div>
+    </section>
+
+    <!-- TRACEABILITY -->
+    <section class="section" id="traceability">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Know what you enjoy</div>
+          <h2>Thông tin sản phẩm</h2>
+          <p>
+            Tìm hiểu thêm về sản phẩm trước khi thưởng thức.
+          </p>
+        </div>
+
+        <div class="trace-box">
+          <details>
+            <summary>Thành phần sản phẩm</summary>
+            <p>
+              Vui lòng cập nhật danh sách thành phần chính xác
+              theo công thức và nhãn sản phẩm thực tế.
+            </p>
+          </details>
+
+          <details>
+            <summary>Hướng dẫn bảo quản</summary>
+            <p>
+              Cập nhật hướng dẫn bảo quản theo thông tin
+              được xác nhận từ nhà sản xuất.
+            </p>
+          </details>
+
+          <details>
+            <summary>Thông tin cửa hàng</summary>
+            <p>
+              Nước Sâm Cô Ba<br>
+              116 Đinh Tiên Hoàng
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SURVEY -->
+    <section class="section survey" id="survey">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">We value your thoughts</div>
+          <h2>Chia sẻ cảm nhận nhé!</h2>
+          <p>
+            Mỗi góp ý của bạn giúp Nước Sâm Cô Ba
+            hoàn thiện hơn mỗi ngày.
+          </p>
+        </div>
+
+        <form class="survey-form" id="survey-form">
+          <div class="form-group">
+            <label for="customer-name">Tên của bạn</label>
+            <input
+              type="text"
+              id="customer-name"
+              name="name"
+              placeholder="Nhập tên của bạn"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="product">Bạn đã thử sản phẩm nào?</label>
+            <select id="product" name="product" required>
+              <option value="">Chọn sản phẩm</option>
+              <option value="Nước sâm bông cúc">Nước sâm bông cúc</option>
+              <option value="Nước sâm rong biển">Nước sâm rong biển</option>
+              <option value="Cả hai">Cả hai</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rating">Bạn đánh giá sản phẩm thế nào?</label>
+            <select id="rating" name="rating" required>
+              <option value="">Chọn đánh giá</option>
+              <option value="5">5 - Rất hài lòng</option>
+              <option value="4">4 - Hài lòng</option>
+              <option value="3">3 - Bình thường</option>
+              <option value="2">2 - Chưa hài lòng</option>
+              <option value="1">1 - Không hài lòng</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="feedback">Bạn muốn chia sẻ thêm điều gì?</label>
+            <textarea
+              id="feedback"
+              name="feedback"
+              rows="4"
+              placeholder="Viết cảm nhận của bạn tại đây..."
+            ></textarea>
+          </div>
+
+          <button class="button" type="submit">
+            GỬI CẢM NHẬN
+          </button>
+
+          <p id="survey-message">
+            Cảm ơn bạn đã dành thời gian chia sẻ!
+          </p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">Nước Sâm Cô Ba</div>
+          <p>Since 1989 · 116 Đinh Tiên Hoàng</p>
+          <p>A familiar taste, kept through generations.</p>
+        </div>
+
+        <a
+          class="footer-link"
+          href="https://www.tiktok.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          FOLLOW US ON TIKTOK ↗
+        </a>
+      </div>
+
+      <div class="copyright">
+        © 2026 NƯỚC SÂM CÔ BA. ALL RIGHTS RESERVED.
+      </div>
     </div>
-    <div class="product-info">
-     <div class="product-subtitle">01 · FLORAL & LIGHT</div>
-     <h3>Nước sâm bông cúc</h3>
-     <p>Chrysanthemum Herbal Drink</p>
-     <p style="margin-top:12px">Hương bông cúc dịu nhẹ, thanh mát, ngọt vừa phải, dễ uống và phù hợp để thưởng thức mỗi ngày.</p>
-     <div class="ingredient"><strong>INGREDIENTS</strong><br>Nước, bông cúc và các thành phần theo công thức thực tế.</div>
-    </div>
-   </div>
+  </footer>
 
-   <div class="product-card">
-    <div class="product-visual">
-     <img src="images/rong-bien.jpg" alt="Nước sâm rong biển">
-    </div>
-    <div class="product-info">
-     <div class="product-subtitle">02 · FRESH & UNIQUE</div>
-     <h3>Nước sâm rong biển</h3>
-     <p>Seaweed Herbal Drink</p>
-     <p style="margin-top:12px">Hương vị rong biển đặc trưng kết hợp cùng vị ngọt nhẹ, tạo cảm giác thanh mát và khác biệt.</p>
-     <div class="ingredient"><strong>INGREDIENTS</strong><br>Nước, rong biển và các thành phần theo công thức thực tế.</div>
-    </div>
-   </div>
-  </div>
+  <script>
+    const surveyForm = document.getElementById("survey-form");
+    const surveyMessage = document.getElementById("survey-message");
 
-  <div style="margin-top:25px;padding:20px;background:#eee8d8;border-radius:8px">
-   <strong style="color:var(--green);font-size:12px">KEEP IT FRESH</strong>
-   <p style="font-size:12px;color:#777;margin-top:5px">Bảo quản theo hướng dẫn trên nhãn sản phẩm. Sau khi mở nắp, nên sử dụng sớm.</p>
-  </div>
- </div>
-</section>
+    surveyForm.addEventListener("submit", function(event) {
+      event.preventDefault();
 
-<!-- GALLERY -->
-<section class="photo-gallery">
- <div class="container">
-  <div class="tag">A glimpse of Co Ba</div>
-  <h2 class="section-title">Little moments, big memories.</h2>
-  <p class="section-desc">Những hình ảnh nhỏ lưu giữ hương vị thân thuộc.</p>
-
-  <div class="gallery">
-   <div class="gallery-item"><img src="images/gallery-1.jpg" alt="Nước sâm Cô Ba"></div>
-   <div class="gallery-item"><img src="images/gallery-2.jpg" alt="Nguyên liệu thảo mộc"></div>
-   <div class="gallery-item"><img src="images/gallery-3.jpg" alt="Quy trình nấu nước sâm"></div>
-   <div class="gallery-item"><img src="images/gallery-4.jpg" alt="Sản phẩm nước sâm"></div>
-  </div>
- </div>
-</section>
-
-<!-- STORY -->
-<section class="story" id="story">
- <div class="container story-grid">
-  <div class="story-art">
-   <img src="images/store.jpg" alt="Cửa hàng Nước Sâm Cô Ba">
-  </div>
-  <div>
-   <div class="tag" style="color:var(--yellow)">Our story</div>
-   <h2 class="section-title">More than just<br>a herbal drink.</h2>
-   <p>Có những hương vị không chỉ để thưởng thức, mà còn gắn liền với ký ức của một góc phố.</p>
-   <p>Từ năm 1989, Cô Ba đã nấu và bán nước sâm tại chính góc phố quen thuộc ấy. Qua bao năm tháng, công thức gia truyền vẫn được gìn giữ, mang đến những chai nước sâm thanh mát cho nhiều thế hệ.</p>
-   <div class="story-quote">"Cô Ba has brewed nước sâm on the same corner since 1989, with the same family recipe."</div>
-  </div>
- </div>
-</section>
-
-<!-- PRICES -->
-<section id="prices">
- <div class="container">
-  <div class="tag">Simple choices, good moments</div>
-  <h2 class="section-title">A little menu.</h2>
-  <p class="section-desc">Chọn vị yêu thích hoặc rủ thêm một người cùng thưởng thức.</p>
-
-  <div class="price-grid">
-   <div class="price-item">
-    <div><h3>Small Bottle</h3><p>Chai nhỏ · Everyday refreshment</p></div>
-    <div class="price">16K</div>
-   </div>
-   <div class="price-item">
-    <div><h3>Large Bottle</h3><p>Chai lớn · More to enjoy</p></div>
-    <div class="price">25K</div>
-   </div>
-   <div class="price-item highlight">
-    <div><h3>Buddy Deal</h3><p>2 chai nhỏ · Share the freshness</p></div>
-    <div class="price">28–30K</div>
-   </div>
-   <div class="price-item">
-    <div><h3>Discovery Set</h3><p>Bông cúc + Rong biển</p></div>
-    <div class="price">ASK US</div>
-   </div>
-  </div>
-  <p style="font-size:10px;color:#888;margin-top:15px">Giá combo và Discovery Set cần được cửa hàng xác nhận trước khi công bố.</p>
- </div>
-</section>
-
-<!-- TRACEABILITY -->
-<section class="trace" id="traceability">
- <div class="container">
-  <div class="tag">Transparency matters</div>
-  <h2 class="section-title">Know what you sip.</h2>
-  <p class="section-desc">Sự an tâm bắt đầu từ việc minh bạch những gì có trong mỗi chai nước sâm.</p>
-
-  <div class="trace-box">
-   <div>
-    <h3>From ingredients to your bottle.</h3>
-    <p>Tìm hiểu nguyên liệu, quy trình chế biến, ngày sản xuất và hướng dẫn bảo quản.</p>
-   </div>
-   <button class="trace-btn" onclick="toggleTrace()">EXPLORE DETAILS +</button>
-   <div class="trace-detail" id="traceDetail">
-    <strong>PRODUCT TRACEABILITY</strong><br>
-    • Product: Nước sâm Cô Ba<br>
-    • Ingredients: Theo công bố thực tế của sản phẩm<br>
-    • Production date: Xem trên bao bì<br>
-    • Expiry date: Xem trên bao bì<br>
-    • Storage: Theo hướng dẫn trên nhãn<br>
-    • Production information: Cập nhật từ cửa hàng.
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- SURVEY -->
-<section class="survey" id="survey">
- <div class="container">
-  <div style="text-align:center">
-   <div class="tag">A moment with Co Ba</div>
-   <h2 class="section-title">Tell us what you think.</h2>
-   <p class="section-desc" style="margin:auto">Một vài chia sẻ nhỏ sẽ giúp Cô Ba hoàn thiện trải nghiệm tốt hơn.</p>
-  </div>
-
-  <form class="survey-box" id="surveyForm">
-   <div class="question">
-    <label>1. Bạn đã thử hương vị nào?</label>
-    <div class="options">
-     <label><input type="radio" name="flavor" value="Bông cúc" required>Bông cúc</label>
-     <label><input type="radio" name="flavor" value="Rong biển">Rong biển</label>
-     <label><input type="radio" name="flavor" value="Cả hai">Cả hai</label>
-    </div>
-   </div>
-
-   <div class="question">
-    <label>2. Bạn đánh giá hương vị như thế nào?</label>
-    <div class="options">
-     <label><input type="radio" name="rating" value="Rất thích" required>😍 Rất thích</label>
-     <label><input type="radio" name="rating" value="Ổn">🙂 Ổn</label>
-     <label><input type="radio" name="rating" value="Cần cải thiện">Cần cải thiện</label>
-    </div>
-   </div>
-
-   <div class="question">
-    <label>3. Bạn muốn Cô Ba cải thiện điều gì?</label>
-    <textarea name="feedback" placeholder="Chia sẻ cảm nhận của bạn..."></textarea>
-   </div>
-
-   <button type="submit" class="submit-btn">SEND MY FEEDBACK ↗</button>
-   <div id="surveyMessage"></div>
-  </form>
- </div>
-</section>
-
-<!-- STORAGE -->
-<div class="storage">
- <div class="container">
-  <p>❄ KEEP IT COOL · KEEP IT FRESH · ENJOY EVERY SIP</p>
- </div>
-</div>
-
-<!-- FOOTER -->
-<footer>
- <div class="container">
-  <img src="images/logo.png" class="footer-logo" alt="Nước Sâm Cô Ba Logo">
-  <div class="footer-brand">NUOC SAM CO BA</div>
-  <p>Since 1989 · 116 Đinh Tiên Hoàng</p>
-  <p>A little sip. A lot of love.</p>
-  <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="tiktok-btn">FOLLOW US ON TIKTOK ▶</a>
-  <p>116 Đinh Tiên Hoàng</p>
-  <div class="copyright">
-   © 2026 NUOC SAM CO BA · SINCE 1989<br>
-   MADE WITH LOVE, BREWED WITH TRADITION.
-  </div>
- </div>
-</footer>
-
-<script>
-function toggleTrace(){
- document.getElementById('traceDetail').classList.toggle('show');
-}
-
-document.getElementById('surveyForm').addEventListener('submit',function(e){
- e.preventDefault();
- const data=new FormData(this);
- const feedback={
-  flavor:data.get('flavor'),
-  rating:data.get('rating'),
-  comment:data.get('feedback')
- };
- console.log('Customer feedback:',feedback);
- document.getElementById('surveyMessage').textContent=
- 'Cảm ơn bạn đã chia sẻ! Cô Ba trân trọng từng góp ý của bạn ❤️';
- this.reset();
-});
-</script>
+      surveyMessage.style.display = "block";
+      surveyForm.reset();
+    });
+  </script>
 
 </body>
 </html>
